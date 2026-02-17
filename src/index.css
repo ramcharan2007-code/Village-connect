@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    /* Rural-friendly earthy color palette */
+    --background: 45 30% 97%;
+    --foreground: 25 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 25 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 25 25% 15%;
+
+    /* Primary: Deep forest green */
+    --primary: 142 45% 32%;
+    --primary-foreground: 45 30% 97%;
+
+    /* Secondary: Warm terracotta */
+    --secondary: 25 55% 92%;
+    --secondary-foreground: 25 35% 25%;
+
+    --muted: 45 20% 92%;
+    --muted-foreground: 25 15% 45%;
+
+    /* Accent: Golden wheat */
+    --accent: 42 75% 55%;
+    --accent-foreground: 25 35% 15%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 35 20% 85%;
+    --input: 35 20% 85%;
+    --ring: 142 45% 32%;
+
+    --radius: 0.75rem;
+
+    /* Status colors */
+    --status-submitted: 42 75% 55%;
+    --status-in-progress: 200 70% 50%;
+    --status-resolved: 142 60% 45%;
+
+    /* Category colors */
+    --category-streetlight: 45 90% 55%;
+    --category-road: 25 50% 45%;
+    --category-water: 200 70% 50%;
+    --category-garbage: 120 40% 40%;
+    --category-drainage: 180 50% 40%;
+    --category-other: 260 40% 50%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 25 20% 10%;
+    --foreground: 45 20% 95%;
+
+    --card: 25 20% 14%;
+    --card-foreground: 45 20% 95%;
+
+    --popover: 25 20% 14%;
+    --popover-foreground: 45 20% 95%;
+
+    --primary: 142 50% 45%;
+    --primary-foreground: 25 20% 10%;
+
+    --secondary: 25 30% 20%;
+    --secondary-foreground: 45 20% 95%;
+
+    --muted: 25 20% 18%;
+    --muted-foreground: 45 15% 60%;
+
+    --accent: 42 70% 50%;
+    --accent-foreground: 25 20% 10%;
+
+    --destructive: 0 65% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 25 20% 22%;
+    --input: 25 20% 22%;
+    --ring: 142 50% 45%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Nunito', sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .btn-hero {
+    @apply bg-primary text-primary-foreground px-8 py-6 text-xl font-bold rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95;
+  }
+
+  .card-elevated {
+    @apply bg-card rounded-2xl shadow-md border border-border/50 p-6;
+  }
+
+  .status-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold;
+  }
+
+  .status-submitted {
+    @apply bg-[hsl(var(--status-submitted)/0.15)] text-[hsl(var(--status-submitted))];
+  }
+
+  .status-in-progress {
+    @apply bg-[hsl(var(--status-in-progress)/0.15)] text-[hsl(var(--status-in-progress))];
+  }
+
+  .status-resolved {
+    @apply bg-[hsl(var(--status-resolved)/0.15)] text-[hsl(var(--status-resolved))];
+  }
+
+  .category-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
